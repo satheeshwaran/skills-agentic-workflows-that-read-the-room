@@ -1,6 +1,6 @@
 ---
 name: update-github-info
-description: Daily refresh of site/content/github-info.md from the GitHub Blog and Changelog, proposed as a pull request for Mona to review.
+description: Daily refresh of site/content/github-info.md from the GitHub Blog, Changelog, and Awesome Copilot workflows, proposed as a pull request for Mona to review.
 on:
   schedule: daily
   workflow_dispatch:
@@ -16,6 +16,7 @@ network:
     - defaults
     - github.blog
     - github.com
+    - awesome-copilot.github.com
 tools:
   edit:
   web-fetch:
@@ -50,15 +51,17 @@ anything goes live. You never write to `main` directly.
 3. **Gather sources.** Use web fetch to read:
    - https://github.blog/latest/
    - https://github.blog/changelog/
+   - https://awesome-copilot.github.com/workflows/
 
    Identify the handful of most recent items that help developers learn or use GitHub
-   faster (for example: new Copilot, Actions, pull request, or repository features).
+   faster (for example: new Copilot, Actions, pull request, or repository features, or
+   a notable new Awesome Copilot workflow developers can adopt).
    Skip marketing-only posts, events, and anything already covered on the page.
 
 4. **Update the page.** Edit `site/content/github-info.md`:
    - Keep each item to one or two short, practical sentences.
-   - Mention the source for every item, naming the GitHub Blog or GitHub Changelog and
-     linking to the specific post.
+   - Mention the source for every item, naming the GitHub Blog, GitHub Changelog, or
+     Awesome Copilot and linking to the specific post or workflow.
    - Add new items to the "Recent GitHub Blog and Changelog stories worth watching"
      section (or the closest equivalent); keep the list current by removing items that
      are clearly stale or superseded.
@@ -72,10 +75,10 @@ anything goes live. You never write to `main` directly.
 
 ## When to do nothing
 
-If both sources contain no new items beyond what the page already covers, or if you could
-not fetch either source, do not open a pull request. Call `noop` and briefly explain why
-(for example, "no new developer-relevant posts since the last update" or "github.blog was
-unreachable").
+If none of the sources contain new items beyond what the page already covers, or if you
+could not fetch any of them, do not open a pull request. Call `noop` and briefly explain
+why (for example, "no new developer-relevant posts since the last update" or "github.blog
+was unreachable").
 
 ## Guardrails
 
